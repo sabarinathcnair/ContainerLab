@@ -1,0 +1,36 @@
+<div class="offcanvas-header d-lg-none border-bottom">
+  <h2 class="offcanvas-title h5 mb-0">ContainerLab</h2>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close navigation menu"
+    (click)="closeSidebar.emit()"
+  ></button>
+</div>
+
+<div class="offcanvas-body d-flex flex-column p-3 p-lg-4">
+  <div class="d-none d-lg-flex align-items-center gap-2 link-dark mb-4">
+    <span class="badge text-bg-primary fs-6">C</span>
+    <span class="fw-bold">ContainerLab</span>
+  </div>
+
+  <nav class="nav nav-pills flex-column gap-1" aria-label="Main navigation">
+    @for (group of navigationGroups; track group.label) {
+      <div class="mb-3">
+        <p class="text-body-secondary small fw-semibold text-uppercase mb-2">{{ group.label }}</p>
+        @for (item of group.items; track item.label) {
+          <a
+            class="nav-link text-start w-100"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeSidebar.emit()"
+          >
+            <span class="me-2" aria-hidden="true">{{ item.icon }}</span>{{ item.label }}
+          </a>
+        }
+      </div>
+    }
+  </nav>
+
+</div>

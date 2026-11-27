@@ -1,0 +1,29 @@
+<div class="container-fluid min-vh-100 p-0">
+  <div class="row min-vh-100 g-0">
+    <app-sidebar
+      id="workspaceSidebar"
+      class="offcanvas-lg offcanvas-start col-lg-3 col-xl-2 p-0 bg-white border-end"
+      [class.show]="isSidebarOpen()"
+      (closeSidebar)="closeSidebar()"
+    />
+
+    @if (isSidebarOpen()) {
+      <div
+        class="offcanvas-backdrop fade show"
+        aria-hidden="true"
+        (click)="closeSidebar()"
+      ></div>
+    }
+
+    <div class="col-12 col-lg-9 col-xl-10 min-vh-100 d-flex flex-column p-0">
+      <app-navigation-bar
+        [menuExpanded]="isSidebarOpen()"
+        (menuToggle)="toggleSidebar()"
+      />
+
+      <main class="container-fluid flex-grow-1 p-3 p-md-4">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+</div>

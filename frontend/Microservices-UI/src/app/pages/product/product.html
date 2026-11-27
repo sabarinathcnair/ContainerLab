@@ -1,0 +1,29 @@
+<app-header title="Product" />
+
+<section class="mt-3" aria-label="Product catalog">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Category</th>
+          <th scope="col">Description</th>
+          <th scope="col" class="text-end">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products; track product.name) {
+          <tr>
+            <th scope="row">
+              <span class="me-2" aria-hidden="true">{{ product.icon }}</span>
+              {{ product.name }}
+            </th>
+            <td><span class="badge text-bg-light border text-secondary">{{ product.category }}</span></td>
+            <td>{{ product.description }}</td>
+            <td class="text-end text-nowrap">{{ product.price | currency }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

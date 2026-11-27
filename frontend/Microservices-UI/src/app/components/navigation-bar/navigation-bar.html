@@ -1,0 +1,27 @@
+<nav class="navbar bg-body border-bottom px-3 px-lg-4 py-3">
+  <div class="container-fluid p-0 gap-3">
+    <button
+      class="navbar-toggler d-lg-none"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-controls="workspaceSidebar"
+      [attr.aria-expanded]="menuExpanded"
+      (click)="menuToggle.emit()"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <form class="d-flex flex-grow-1" role="search">
+      <input class="form-control" type="search" placeholder="Search workspace" aria-label="Search workspace" />
+    </form>
+
+    <div class="d-flex align-items-center gap-3">
+      <span class="badge rounded-pill text-bg-light border text-secondary d-none d-sm-inline">Workspace</span>
+      <span class="vr d-none d-sm-block" aria-hidden="true"></span>
+      <div class="d-flex align-items-center gap-2" aria-label="Workspace profile">
+        <span class="badge rounded-circle text-bg-primary p-2" aria-hidden="true">CL</span>
+        <span class="small fw-semibold d-none d-md-inline">Workspace</span>
+      </div>
+    </div>
+  </div>
+</nav>
