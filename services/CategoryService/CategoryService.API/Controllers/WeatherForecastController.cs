@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace ProductService.Controllers
+namespace CategoryService.API.Controllers
 {
     [ApiController]
     [Route("[controller]")]

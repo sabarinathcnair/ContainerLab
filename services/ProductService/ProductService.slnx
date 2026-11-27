@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="ProductService/ProductService.csproj" />
+  <Project Path="ProductService.API/ProductService.API.csproj" Id="91e69b9c-3928-468a-8fdc-42ad427c1fb6" />
+  <Project Path="ProductService.Core/ProductService.Core.csproj" Id="dfdf7cc2-d976-4eb2-ba89-ab0bc5cbe2b7" />
+  <Project Path="ProductService.Infrastructure/ProductService.Infrastructure.csproj" Id="56a447fc-1a5a-4cab-a978-21ac80d6edd2" />
+  <Project Path="ProductService.Tests/ProductService.Tests.csproj" Id="d8a4c8f3-6f5c-4c93-9a7f-0dfc7e9b5b1a" />
 </Solution>
+
+

@@ -1,4 +1,4 @@
-namespace CategoryService
+namespace CategoryService.API
 {
     public class WeatherForecast
     {
