@@ -16,6 +16,7 @@ export class SidebarComponent {
       items: [
         { label: 'Dashboard', icon: '⌂', route: '/dashboard' },
         { label: 'Product', icon: '▦', route: '/product' },
+        { label: 'Category', icon: '▤', route: '/category' },
       ],
     },
   ];

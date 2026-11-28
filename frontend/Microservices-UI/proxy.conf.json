@@ -1,0 +1,14 @@
+{
+  "/api/products": {
+    "target": "https://localhost:7070",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api/categories": {
+    "target": "https://localhost:7014",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

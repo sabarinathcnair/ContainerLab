@@ -1,6 +1,28 @@
 <app-header title="Product" />
 
 <section class="mt-3" aria-label="Product catalog">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0">Products</h2>
+    <button type="button" class="btn btn-primary" (click)="openAddDialog()">Add Product</button>
+  </div>
+
+  @if (successMessage()) {
+    <div class="alert alert-success alert-dismissible" role="alert">
+      {{ successMessage() }}
+      <button type="button" class="btn-close" aria-label="Close" (click)="successMessage.set('')"></button>
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="text-secondary">Loading products...</div>
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMessage() }}
+      <button type="button" class="btn btn-link p-0 ms-2" (click)="loadProducts()">Retry</button>
+    </div>
+  } @else if (products().length === 0) {
+    <div class="text-secondary">No active products found.</div>
+  } @else {
   <div class="table-responsive">
     <table class="table table-hover align-middle">
       <thead class="table-light">
@@ -12,18 +34,93 @@
         </tr>
       </thead>
       <tbody>
-        @for (product of products; track product.name) {
+        @for (product of products(); track product.name) {
           <tr>
             <th scope="row">
-              <span class="me-2" aria-hidden="true">{{ product.icon }}</span>
               {{ product.name }}
             </th>
-            <td><span class="badge text-bg-light border text-secondary">{{ product.category }}</span></td>
-            <td>{{ product.description }}</td>
+            <td><span class="badge text-bg-light border text-secondary">{{ categoryName(product.categoryId) }}</span></td>
+            <td>{{ product.description ?? '-' }}</td>
             <td class="text-end text-nowrap">{{ product.price | currency }}</td>
           </tr>
         }
       </tbody>
     </table>
   </div>
+  }
 </section>
+
+<dialog #addProductDialog class="border-0 p-0 rounded-3 shadow" style="max-width: 520px; width: calc(100% - 2rem);">
+  <form #addProductForm="ngForm" (ngSubmit)="submitProduct(addProductForm)">
+    <div class="modal-header px-4 pt-4 pb-3 border-bottom">
+      <h2 class="modal-title h5 mb-0">Add Product</h2>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closeAddDialog()"></button>
+    </div>
+
+    <div class="modal-body px-4 py-3">
+      @if (dialogError()) {
+        <div class="alert alert-danger" role="alert">{{ dialogError() }}</div>
+      }
+
+      <div class="mb-3">
+        <label for="productName" class="form-label">Name</label>
+        <input
+          id="productName"
+          name="name"
+          class="form-control"
+          [(ngModel)]="newProduct.name"
+          required
+          maxlength="200"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="productDescription" class="form-label">Description</label>
+        <textarea
+          id="productDescription"
+          name="description"
+          class="form-control"
+          rows="3"
+          [(ngModel)]="newProduct.description"
+        ></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="productPrice" class="form-label">Price</label>
+        <input
+          id="productPrice"
+          name="price"
+          type="number"
+          min="0.01"
+          step="0.01"
+          class="form-control"
+          [(ngModel)]="newProduct.price"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="productCategory" class="form-label">Category</label>
+        <select
+          id="productCategory"
+          name="categoryId"
+          class="form-select"
+          [(ngModel)]="newProduct.categoryId"
+          required
+        >
+          <option value="" disabled>Select a category</option>
+          @for (category of categories(); track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="modal-footer px-4 py-3 border-top">
+      <button type="button" class="btn btn-secondary" (click)="closeAddDialog()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="isSaving()">
+        {{ isSaving() ? 'Adding...' : 'Add Product' }}
+      </button>
+    </div>
+  </form>
+</dialog>
