@@ -2,4 +2,5 @@
   <Project Path="CategoryService.API/CategoryService.API.csproj" Id="1cb04654-1967-4a96-8820-e27945dfd674" />
   <Project Path="CategoryService.Core/CategoryService.Core.csproj" Id="da2e7745-4c02-4c5c-be9a-4aea13e09cb9" />
   <Project Path="CategoryService.Infrastructure/CategoryService.Infrastructure.csproj" Id="b27b2d45-c48d-496e-9441-33e8140e2aad" />
+  <Project Path="CategoryService.Tests/CategoryService.Tests.csproj" />
 </Solution>

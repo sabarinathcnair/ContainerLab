@@ -5,7 +5,8 @@ using ProductService.Infrastructure.Persistence;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 builder.Services.AddHealthChecks();
 builder.Services.AddInfrastructure(builder.Configuration);
 
@@ -18,7 +19,8 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.UseHttpsRedirection();
-app.MapOpenApi();
+app.UseSwagger();
+app.UseSwaggerUI();
 app.MapControllers();
 app.MapHealthChecks("/health");
 

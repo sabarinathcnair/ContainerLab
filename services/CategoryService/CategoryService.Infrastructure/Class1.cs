@@ -1,4 +1,4 @@
-﻿namespace CategoryService.Infrastructure
+namespace CategoryService.Infrastructure
 {
     public class Class1
     {
